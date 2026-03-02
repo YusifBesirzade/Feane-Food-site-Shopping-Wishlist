@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feane</title>
+    <link rel="stylesheet" href="src/output.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <!-- Mobile Menu Start -->
+        <div class="mobile-menu flex items-center justify-center xl:hidden lg:hidden">
+            <div class="container text-white text-3xl flex items-center justify-between p-5">
+                <div class="logo">
+                    <a href="#">
+                        <span>Feane</span>
+                    </a>
+                </div>
+                <div id="menubar" style="top: -100%;"
+                    class="mobil-list fixed list-none py-15 flex items-center justify-center flex-col gap-3">
+                    <div class="list text-center">
+                        <li><a href="#" class="text-[#ffbe33]">Home</a></li>
+                        <li><a href="#" class="hover:text-[#ffbe33]">Menu</a></li>
+                        <li><a href="#" class="hover:text-[#ffbe33]">About</a></li>
+                        <li><a href="#" class="hover:text-[#ffbe33]">Book Table</a></li>
+                    </div>
+                    <div class="icon text-white flex items-center gap-3">
+                        <i class="fa-solid fa-user cursor-pointer hover:text-[#ffbe33]"></i>
+                        <i onclick="opensevimli()" class="fa-regular fa-heart cursor-pointer hover:text-[#ffbe33]"></i>
+                        <i onclick="opensebet()"
+                            class="fa-solid fa-cart-shopping cursor-pointer hover:text-[#ffbe33]"></i>
+                        <i class="fa-solid fa-magnifying-glass cursor-pointer hover:text-[#ffbe33]"></i>
+                        <button
+                            class="bg-[#ffbe33] hover:bg-[#e69c00] rounded-3xl px-6 py-2 text-xl cursor-pointer">Order
+                            Online</button>
+                    </div>
+                </div>
+                <div class="bar-icon" onclick="openmenu()">
+                    <i class="fa-solid fa-bars cursor-pointer"></i>
+                </div>
+            </div>
+        </div>
+        <!-- End -->
+
+        <!-- Desktop Menu Start -->
+        <div class="desktop-menu hidden xl:flex lg:flex">
+            <div
+                class="container max-w-[1200px] mx-auto text-white text-xl flex items-center justify-between gap-8 p-5">
+                <div class="logo">
+                    <a href="#">
+                        <span>Feane</span>
+                    </a>
+                </div>
+                <div class="menu-list list-none flex items-center justify-center gap-8">
+                    <li><a href="#" class="text-[#ffbe33]">Home</a></li>
+                    <li><a href="#" class="hover:text-[#ffbe33]">Menu</a></li>
+                    <li><a href="#" class="hover:text-[#ffbe33]">About</a></li>
+                    <li><a href="#" class="hover:text-[#ffbe33]">Book Table</a></li>
+                </div>
+                <div class="icon text-white flex items-center gap-3">
+                    <i class="fa-solid fa-user cursor-pointer hover:text-[#ffbe33]"></i>
+                    <i onclick="opensevimli()" class="fa-regular fa-heart cursor-pointer hover:text-[#ffbe33] z-[10]"></i>
+                    <i onclick="opensebet()" class="fa-solid fa-cart-shopping cursor-pointer hover:text-[#ffbe33]"></i>
+                    <i class="fa-solid fa-magnifying-glass cursor-pointer hover:text-[#ffbe33]"></i>
+                    <button class="bg-[#ffbe33] hover:bg-[#e69c00] rounded-3xl px-6 py-2 text-xl cursor-pointer">Order
+                        Online</button>
+                </div>
+            </div>
+        </div>
+        <!-- End -->
+
+        <!-- Slider Start -->
+        <!-- <div class="swiper mySwiper">
+            <div class="swiper-wrapper flex items-center text-white">
+                <div class="swiper-slide flex flex-col">
+                    <h1>Fast Food Restaurant</h1>
+                    <p>Doloremque, itaque aperiam facilis rerum, commodi, temporibus sapiente ad mollitia laborum quam
+                        quisquam esse error unde. Tempora ex doloremque, labore, sunt repellat dolore, iste magni quos
+                        nihil ducimus libero ipsam.</p>
+                    <button class="bg-[#ffbe33] hover:bg-[#e69c00] rounded-3xl px-6 py-2 text-xl cursor-pointer">Order
+                        Now</button>
+                </div>
+                <div class="swiper-slide flex flex-col">
+                    <h1>Fast Food Restaurant</h1>
+                    <p>Doloremque, itaque aperiam facilis rerum, commodi, temporibus sapiente ad mollitia laborum quam
+                        quisquam esse error unde. Tempora ex doloremque, labore, sunt repellat dolore, iste magni quos
+                        nihil ducimus libero ipsam.</p>
+                    <button class="bg-[#ffbe33] hover:bg-[#e69c00] rounded-3xl px-6 py-2 text-xl cursor-pointer">Order
+                        Now</button>
+                </div>
+                <div class="swiper-slide flex flex-col">
+                    <h1>Fast Food Restaurant</h1>
+                    <p>Doloremque, itaque aperiam facilis rerum, commodi, temporibus sapiente ad mollitia laborum quam
+                        quisquam esse error unde. Tempora ex doloremque, labore, sunt repellat dolore, iste magni quos
+                        nihil ducimus libero ipsam.</p>
+                    <button class="bg-[#ffbe33] hover:bg-[#e69c00] rounded-3xl px-6 py-2 text-xl cursor-pointer">Order
+                        Now</button>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div> -->
+        <!-- End -->
+    </header>
+    <main>
+        <section class="pizacard mt-15">
+            <div id="pizzacards" class="pizacards flex items-center justify-center flex-col xl:flex-row gap-5"></div>
+        </section>
+        
+        <!-- Sebet Div -->
+        <div class="mx-auto">
+            <div id="modelsebet" style="display: none;" class="z-999 inset-0 ">
+                <div class="fixed inset-0 py-10 w-full h-full bg-black text-black flex flex-wrap z-[1000] items-center justify-center rounded-2xl bg-black/30 overflow-auto">
+                    <div class="bg-white text-black rounded-2xl">
+                        <div class="flex items-center justify-between gap-10 mt-2 p-5">
+                            <h1 class="text-2xl font-bold">Shopping cart</h1>
+                            <i onclick="opensebet()"  class="fa-solid fa-x cursor-pointer"></i>
+                        </div>
+                        <div id="sebetlist" class="bg-white w-[300px] md:w-[500px] xl:w-[700px] h-full rounded-2xl flex flex-col gap-8 py-2">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End -->
+
+        <!-- Sevimli Div -->
+        <div class="max-w-sm mx-auto mt-10">
+            <div id="modelsevimli" style="display: none;" class="absolute z-999">
+                <div class="fixed inset-0 py-10 w-full h-full bg-black text-black flex flex-wrap z-[1000] items-center justify-center rounded-2xl bg-black/30 overflow-auto">
+                    <div class="bg-white relative rounded-2xl">
+                        <div class="flex items-center justify-between gap-10 mt-2 p-5">
+                            <h1 class="text-2xl font-bold">Product Wishlists</h1>
+                            <i onclick="opensevimli()" class="fa-solid fa-x cursor-pointer"></i>
+                        </div>
+                        <div id="sevimlilist" class="bg-white w-[300px] md:w-[500px] xl:w-[700px] h-full rounded-2xl flex flex-col gap-8 py-2">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End -->
+
+        <section class="ourmenu mt-10 z-10">
+            <h1 class="text-center font-bold text-3xl">Our Menu</h1>
+            <div class="menu-filter">
+                <ul class="flex items-center justify-center flex-col xl:flex-row gap-6 text-2xl mt-8">
+                    <li class="bg-[#222831] text-white rounded-full px-6 py-1"><a href="#">All</a></li>
+                    <li class="hover:bg-[#222831]  hover:text-white rounded-full px-6 py-1"><a href="#">Burger</a></li>
+                    <li class="hover:bg-[#222831]  hover:text-white rounded-full px-6 py-1"><a href="#">Pizza</a></li>
+                    <li class="hover:bg-[#222831]  hover:text-white rounded-full px-6 py-1"><a href="#">Pasta</a></li>
+                    <li class="hover:bg-[#222831]  hover:text-white rounded-full px-6 py-1"><a href="#">Fries</a></li>
+                </ul>
+            </div>
+            <div id="menucards"
+                class="menu-cards mt-10 max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-col-4 gap-4 p-5">
+            </div>
+            <div class="btn mx-auto flex justify-center py-5">
+                <button class="bg-[#f8b525] text-white px-12 py-2 rounded-3xl cursor-pointer">View more</button>
+            </div>
+        </section>
+
+    </main>
+    <script src="js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="js/slider.js"></script>
+</body>
+
+</html>
